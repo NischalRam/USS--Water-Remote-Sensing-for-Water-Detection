@@ -27,7 +27,7 @@ water / non-water masks, built for mapping surface water across the United State
 
 ## Highlights
 
-* **1,483 RGB tiles**, 1000 × 1000 pixels at **0.3 m** per pixel, from Google Earth, about **1.48 billion labelled pixels**.
+* **1,481 RGB tiles**, 1000 × 1000 pixels at **0.3 m** per pixel, from Google Earth, about **1.48 billion labelled pixels**.
 * Sites across the United States, including Alaska and Hawaii, in **seven scene categories**: creeks, harbors/shipyards,
   lagoons, lakes, ocean/coastal waters, ponds and rivers.
 * The task is **binary segmentation**: every pixel is water or non-water. Categories describe the scene; the model does
@@ -39,21 +39,22 @@ water / non-water masks, built for mapping surface water across the United State
 
 | category | images | share |
 |---|---:|---:|
-| Creeks | 240 | 16.2% |
+| Creeks | 239 | 16.1% |
 | Harbors / shipyards | 230 | 15.5% |
 | Lagoons | 133 | 9.0% |
 | Lakes | 256 | 17.3% |
-| Ocean / coastal waters | 152 | 10.2% |
+| Ocean / coastal waters | 152 | 10.3% |
 | Ponds | 255 | 17.2% |
-| Rivers | 217 | 14.6% |
-| **Total** | **1,483** | **100%** |
+| Rivers | 216 | 14.6% |
+| **Total** | **1,481** | **100%** |
 
 ### Repository layout
 
 ```
-images/                 1,483 RGB image tiles (.jpg)
-masks/                  1,483 binary masks, one per image (<image name>_mask.jpg)
+images/                 1,481 RGB image tiles (.jpg)
+masks/                  1,481 binary masks, one per image (<image name>_mask.jpg)
 filename_fixes.csv      file names corrected in December 2026 (see below)
+removed_tiles.csv       tiles removed in December 2026 (see below)
 *.ipynb                 notebooks (see "Notebooks")
 ```
 
@@ -68,9 +69,10 @@ masks/<latitude>,<longitude>_<State>_<Category>_<ID>_mask.jpg
 * `Category`: `Creek`, `Harbor`, `Lagoon`, `Lake`, `Ocean`, `Pond` or `River`.
 * Mask pixels are **1 = water, 0 = non-water**, so masks look black in an image viewer (multiply by 255 to see them).
 
-**File name corrections (December 2026):** 99 file names were corrected (74 tiles had the wrong state, 25 had a hidden
-space before `Washington`). The images and masks themselves are unchanged; [`filename_fixes.csv`](filename_fixes.csv)
-lists every old and new name.
+**Corrections (December 2026):** 99 file names were corrected (74 tiles had the wrong state, 25 had a hidden space
+before `Washington`), and 2 tiles whose masks missed visible water were removed, so the dataset has 1,481 tiles instead
+of the paper's 1,483. The remaining images and masks are unchanged; [`filename_fixes.csv`](filename_fixes.csv) and
+[`removed_tiles.csv`](removed_tiles.csv) list every change.
 
 ## Quick start
 
