@@ -22,7 +22,15 @@ water / non-water masks, built for mapping surface water across the United State
   <img src="images/43.5617272541,-124.2125971787_Oregon_Ocean_916.jpg" width="13%" alt="ocean / coastal">
   <img src="images/36.789378605262165,-77.73412766401994_Virginia_Pond_1315.jpg" width="13%" alt="pond">
   <img src="images/34.2955186452,-114.1249388107_Arizona_River_236.jpg" width="13%" alt="river">
-  <br><sub>Creek · Harbor · Lagoon · Lake · Ocean/coastal · Pond · River (imagery © Google)</sub>
+  <br>
+  <img src="assets/examples/Creek_1058_mask.png" width="13%" alt="creek mask">
+  <img src="assets/examples/Harbor_460_mask.png" width="13%" alt="harbor mask">
+  <img src="assets/examples/Lagoon_781_mask.png" width="13%" alt="lagoon mask">
+  <img src="assets/examples/Lake_526_mask.png" width="13%" alt="lake mask">
+  <img src="assets/examples/Ocean_916_mask.png" width="13%" alt="ocean / coastal mask">
+  <img src="assets/examples/Pond_1315_mask.png" width="13%" alt="pond mask">
+  <img src="assets/examples/River_236_mask.png" width="13%" alt="river mask">
+  <br><sub>Creek · Harbor · Lagoon · Lake · Ocean/coastal · Pond · River. Top: image (imagery © Google). Bottom: its mask, water in white.</sub>
 </p>
 
 ## Highlights
@@ -34,6 +42,8 @@ water / non-water masks, built for mapping surface water across the United State
   not predict them.
 * **U-Net+** reaches an IoU of 83.2% and an F1-score of 93.6% at **6 frames per second using 4.2 GB** of GPU memory,
   the best accuracy-per-memory of the tested models.
+* A **re-training study (December 2026)** adds a test on whole sites kept out of training: about **90% IoU on places
+  never seen in training** (see [Results](#re-training-study-december-2026)).
 
 ## Dataset
 
@@ -117,6 +127,8 @@ predicted block by block, and blended across the overlaps into one seamless wate
 
 ## Results
 
+### In the paper
+
 Benchmark on the USS-Water test set (random 90/10 tile-level split), as reported in the paper:
 
 | model | IoU (%) | precision | recall | F1 (%) | FPS | GPU memory (GB) |
@@ -140,6 +152,91 @@ MSResNet-34 is the most accurate; U-Net+ is the fastest and lightest, with the h
 places like those in training, not on unseen regions; RGB-only input makes shadows, turbid water, aquatic vegetation
 and dark urban surfaces harder; the model was trained on top-down (nadir) imagery only.
 
+### Re-training study (December 2026)
+
+The original training code, weights and test split were not kept, so we reimplemented the training from the paper's
+description and trained the models again on a CPU (a 4-core Intel Xeon; no GPU was available). To fit in CPU time,
+each training step sees a random 256 × 256 crop of the 512 × 512 resized tile instead of the whole tile. Everything
+else follows the paper: Adam (1 × 10⁻⁴), binary cross-entropy + Dice loss, 60 epochs, batch size 8, the same
+augmentation, and testing on whole tiles. **These scores are therefore not one-to-one comparable with the paper's
+table above.** MSResNet-34 and U-Net+ have not been trained again yet.
+
+We also tried a **new approach**: a U-Net with an ImageNet-pretrained EfficientNet-B0 encoder, trained for 25 epochs
+with AdamW (learning rate 3 × 10⁻⁴, weight decay 1 × 10⁻⁴), a cosine learning-rate schedule and stronger augmentation
+(90° turns, colour jitter). The recipe and the encoder were chosen on validation tiles taken from the training set;
+the test tiles were used only once, at the end.
+
+The models are tested on two splits:
+
+* **Random split** (`random_image_v1`): the paper's protocol, 90/10 at tile level, 149 test tiles. Neighbouring tiles
+  of one site can fall on both sides, so this measures performance on places like those seen in training.
+* **Held-out sites** (`site_holdout_v1`): 26 whole sites (165 tiles) are kept out of training, so this measures
+  performance on new places.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results/iou_by_model_dark.png">
+  <img src="assets/results/iou_by_model_light.png" width="760" alt="Water IoU by model. Random split: new approach 93.6%, SegFormer-B0 92.2%, DeepLabV3+ 92.0%, PSPNet 90.6%. Held-out sites: new approach 90.5%, SegFormer-B0 90.4%.">
+</picture>
+</p>
+
+**Random split** (149 test tiles):
+
+| model | parameters | IoU (%) | F1 (%) | precision (%) | recall (%) | IoU with flips (%) | CPU training time | CPU speed (tiles/s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **New approach** (U-Net + EfficientNet-B0) | 6.3 M | **93.6** | **96.7** | **95.5** | 97.9 | **93.9** | **4.7 h** | 2.8 |
+| SegFormer-B0 | 3.7 M | 92.2 | 95.9 | 94.3 | 97.7 | 92.4 | 5.6 h | 2.7 |
+| DeepLabV3+ (ResNet-50) | 26.7 M | 92.0 | 95.8 | 93.8 | 97.9 | 92.5 | 14.5 h | 1.3 |
+| PSPNet (ResNet-50) | 24.3 M | 90.6 | 95.0 | 92.5 | 97.7 | 90.8 | 6.0 h | **3.7** |
+
+**Held-out sites** (165 test tiles from 26 sites):
+
+| model | IoU (%) | F1 (%) | precision (%) | recall (%) |
+|---|---:|---:|---:|---:|
+| **New approach** (U-Net + EfficientNet-B0) | 90.5 | 95.0 | 94.8 | 95.2 |
+| SegFormer-B0 | 90.4 | 95.0 | 97.8 | 92.3 |
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results/iou_by_category_dark.png">
+  <img src="assets/results/iou_by_category_light.png" width="760" alt="Water IoU of the new approach by scene category on held-out sites: pond 97.4%, lake 96.1%, creek 95.6%, lagoon 94.6%, harbor/shipyard 90.7%, river 86.7%, ocean/coastal 78.0%.">
+</picture>
+</p>
+
+**IoU (%) by category on held-out sites:**
+
+| category | test tiles | New approach | SegFormer-B0 |
+|---|---:|---:|---:|
+| Pond | 26 | 97.4 | 97.7 |
+| Lake | 26 | 96.1 | 96.7 |
+| Creek | 24 | 95.6 | 95.9 |
+| Lagoon | 13 | 94.6 | 95.7 |
+| Harbor / shipyard | 23 | 90.7 | 90.0 |
+| River | 28 | 86.7 | 86.4 |
+| Ocean / coastal | 25 | 78.0 | 76.8 |
+
+**What the numbers show**
+
+* On the random split the new approach scores highest, with a quarter of the parameters of DeepLabV3+ and PSPNet
+  and the shortest training time. Resampling
+  the test sites (bootstrap, 95% interval), its 1.4-point lead over SegFormer-B0 is not significant (−0.7 to +3.7
+  points) and its 1.6-point lead over DeepLabV3+ is borderline (0.0 to +3.0).
+* On sites never seen in training, the new approach and SegFormer-B0 tie (90.5% and 90.4% IoU; interval −0.5 to +0.6
+  points). SegFormer-B0 misses more water (recall 92.3%) and the new approach marks more non-water as water
+  (precision 94.8%).
+* New places cost 2 to 3 points of IoU compared with the random split (1.8 for SegFormer-B0, 3.1 for the new
+  approach).
+* Ponds, lakes, creeks and lagoons are easy (about 95–98% IoU on new sites). Rivers (about 87%) and especially ocean and
+  coastal scenes (77–78%), with surf, foam and wet sand, are the hardest.
+* Flipping the test tiles and averaging the predictions adds 0.2 to 0.5 points of IoU.
+
+**Why the IoU values are higher than in the paper.** Here IoU and F1 are computed from the pixels of all test tiles
+pooled together, so IoU = F1 / (2 − F1). The paper's IoU values are lower than this relation gives for its F1 values
+(an F1 of 94.1% corresponds to an IoU of 88.9%), so they were computed differently. Compare F1 with the paper rather
+than IoU: 95.0–96.7% here against 92.0–95.4% in the paper.
+
+CPU training times and speeds were measured on this one CPU and say nothing about GPU speed.
+
 ## Notebooks
 
 The notebooks in this repository are written for Kaggle with TensorFlow 2.15. They download trained models and sample
@@ -151,7 +248,7 @@ images from Google Drive with `gdown`.
 | `deeplabv3-water-final.ipynb` | the same workflow with a DeepLabV3 model |
 | `start code visualize dataset image and mask mapping.ipynb` | shows each image next to its mask |
 
-Coming soon: the PyTorch U-Net+ code, trained weights and benchmark notebooks.
+Coming soon: the PyTorch code (U-Net+ and the models of the re-training study), trained weights and benchmark notebooks.
 
 ## Imagery and terms of use
 
