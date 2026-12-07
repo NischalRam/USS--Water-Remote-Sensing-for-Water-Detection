@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usswater"
+version = "0.1.0"
+description = "USS-Water: high-resolution RGB surface-water segmentation in the United States (dataset tools, U-Net+ and baselines)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "segmentation-models-pytorch>=0.4",
+    "numpy",
+    "pillow",
+    "pandas",
+    "matplotlib",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+notebooks = ["plotly", "ipykernel", "ipywidgets"]
+geo = ["rasterio"]
+dev = ["pytest", "nbformat", "nbclient", "ipykernel"]
+
+[project.scripts]
+usswater = "usswater.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+usswater = ["resources/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

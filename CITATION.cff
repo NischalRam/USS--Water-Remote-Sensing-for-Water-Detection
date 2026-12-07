@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use USS-Water or this code, please cite the paper below."
+title: "USS-Water: dataset tools, U-Net+ and benchmark code"
+type: software
+license: MIT
+repository-code: "https://github.com/NischalRam/USS--Water-Remote-Sensing-for-Water-Detection"
+authors:
+  - family-names: Vooda
+    given-names: Nischal
+  - family-names: Uddin
+    given-names: Mohammed Sohaib
+  - family-names: Ambati
+    given-names: Madhu Goutham Reddy
+  - family-names: Shaikh
+    given-names: Abdul Rahman
+  - family-names: Karasani
+    given-names: Mani Sai Lakshmi
+  - family-names: Hughes
+    given-names: M. Courtney
+  - family-names: Vaezi
+    given-names: Mahdi
+    orcid: "https://orcid.org/0000-0001-8649-1573"
+preferred-citation:
+  type: article
+  title: "A novel high-resolution satellite imagery approach for surface water detection in the United States"
+  journal: "Hydrological Sciences Journal"
+  year: 2026
+  doi: "10.1080/02626667.2026.2729470"
+  authors:
+    - family-names: Vooda
+      given-names: Nischal
+    - family-names: Uddin
+      given-names: Mohammed Sohaib
+    - family-names: Ambati
+      given-names: Madhu Goutham Reddy
+    - family-names: Shaikh
+      given-names: Abdul Rahman
+    - family-names: Karasani
+      given-names: Mani Sai Lakshmi
+    - family-names: Hughes
+      given-names: M. Courtney
+    - family-names: Vaezi
+      given-names: Mahdi
