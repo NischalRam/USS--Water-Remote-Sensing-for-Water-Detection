@@ -1,0 +1,13 @@
+# environments
+.venv/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# downloads and training outputs (trained weights are on the Releases page)
+data/
+runs/
+*.zip
+*.pt
+*.pth

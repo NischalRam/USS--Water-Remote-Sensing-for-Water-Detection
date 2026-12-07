@@ -1,0 +1,14 @@
+name,model,split,epochs,input_size,trained_on,test_iou,val_iou,size_MB,sha256
+new_unet_effb0_better,unet_effb0,random_image_v1,25,512,all training tiles,93.57,,25.3,e3cc0186b8b9eddfe3d942649136577da5cb715aa3f12a15052f16966204a2d0
+new_unet_effb0_better_site_holdout,unet_effb0,site_holdout_v1,25,512,all training tiles,90.48,,25.3,617f7c06fb359df0931061c215355b7a07a58f1728e20de8cc13f9fd35705d13
+paper_deeplabv3plus,deeplabv3plus,random_image_v1,60,512,all training tiles,92.02,,107.1,e3bc98f206935461ed14f0514b170d18cf41732eba4c891b4d119030d2f91e5a
+paper_pspnet,pspnet,random_image_v1,60,512,all training tiles,90.56,,97.5,c5ac90ecd6428211314def5368288bcadbf524062dd5b07785451dd43306e797
+paper_segformer_b0,segformer_b0,random_image_v1,60,512,all training tiles,92.21,,14.9,dd72a626024b9a045d760a5d1d0cab2aa6c6f8101631dff7989a0614e6615a9a
+paper_segformer_b0_site_holdout,segformer_b0,site_holdout_v1,60,512,all training tiles,90.44,,14.9,418adafa1320d44259ee8f9796e850b0a8a26339cf00567d46c0d2775c226881
+pilot_segformer_b0,segformer_b0,random_image_v1,2,512,all training tiles,89.8,,14.9,2aa302e807159293e976d0d2f0573cb65c023dd2de64e74a667fbef8b4229017
+select_segformer_b0_better,segformer_b0,random_image_v1,25,512,training tiles minus 10% kept for validation,,94.28,14.9,1531f067c3d98cc34eee309fdbe2b27f4ca97ec67826a96e551457820a397738
+select_segformer_b0_better_native,segformer_b0,random_image_v1,25,1000,training tiles minus 10% kept for validation,,91.78,14.9,4bc1bc6d16dba94583ee077c02e550dad2e2aeffeff0aafec4e79074b9f96d4b
+select_segformer_b0_paper,segformer_b0,random_image_v1,25,512,training tiles minus 10% kept for validation,,93.88,14.9,9b8838b776f92d707993442ac4af0f390f5cfb0d8c3a0762674c71b3f926669f
+select_segformer_b2_better,segformer_b2,random_image_v1,25,512,training tiles minus 10% kept for validation,,94.82,99.0,cff103bb40f0a53bea0ab76b9ecb1d3b2b8ebcd7b4813a37b1d88acdad2cda48
+select_unet_effb0_better,unet_effb0,random_image_v1,25,512,training tiles minus 10% kept for validation,,95.58,25.3,e9a40cf43cf7bd65fad463dbbfd44b6185ae2db1fe93dbe78f9fde213cce495a
+select_unet_resnet34_better,unet_resnet34,random_image_v1,25,512,training tiles minus 10% kept for validation,,94.31,97.9,89cd10fb1232a00a70f9c9030ac9a7322b84f833de3502d4fe030ce91cdbdea8

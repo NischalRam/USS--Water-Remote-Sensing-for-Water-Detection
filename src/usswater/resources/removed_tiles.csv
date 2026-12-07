@@ -1,0 +1,3 @@
+"filename","mask_filename","tile_id","lat","lon","site_id","state","county","category","reason"
+"37.195776,-113.282703_Utah_River_1336.jpg","37.195776,-113.282703_Utah_River_1336_mask.jpg",1336,37.195776,-113.282703,71,"Utah","Washington County","river","removed: the mask is empty but a shallow, green river channel on the left is water"
+"30.07948474020907,-81.7745670782406_Florida_Creek_1410.jpg","30.07948474020907,-81.7745670782406_Florida_Creek_1410_mask.jpg",1410,30.07948474020907,-81.7745670782406,16,"Florida","Clay County","creek","removed: the mask is empty but a creek along the right edge and open water along the lower-left edge are water"
