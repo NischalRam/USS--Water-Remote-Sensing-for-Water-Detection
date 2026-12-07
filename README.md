@@ -3,6 +3,7 @@
 [![Paper](https://img.shields.io/badge/Paper-Hydrological%20Sciences%20Journal-1f6feb)](https://doi.org/10.1080/02626667.2026.2729470)
 [![DOI](https://img.shields.io/badge/DOI-10.1080%2F02626667.2026.2729470-blue)](https://doi.org/10.1080/02626667.2026.2729470)
 [![Open the start notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NischalRam/USS--Water-Remote-Sensing-for-Water-Detection/blob/main/notebooks/00_start_here.ipynb)
+[![Open the start notebook in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/nischalvooda/uss-water-surface-water-detection-step-by-step)
 [![Code and weights: MIT](https://img.shields.io/badge/code%20%26%20weights-MIT-green)](LICENSE)
 [![Masks and metadata: CC BY 4.0](https://img.shields.io/badge/masks%20%26%20metadata-CC%20BY%204.0-lightgrey)](LICENSE-DATA.md)
 
@@ -56,7 +57,8 @@ water / non-water masks, built for mapping surface water across the United State
 **In your browser, nothing to install:** open [`notebooks/00_start_here.ipynb` in Google Colab](https://colab.research.google.com/github/NischalRam/USS--Water-Remote-Sensing-for-Water-Detection/blob/main/notebooks/00_start_here.ipynb) and choose
 *Runtime → Run all*. Step by step, it downloads the code and the dataset, shows a tile and its mask, loads a trained
 model, finds water in test tiles, scores the model on the whole test set, and runs it on your own image. It needs no
-GPU and takes about 10 minutes.
+GPU and takes about 10 minutes. The same notebook is [published on Kaggle](https://www.kaggle.com/code/nischalvooda/uss-water-surface-water-detection-step-by-step) with all its results: read it
+there, or click *Copy & Edit* to run it yourself (turn on *Internet* in the notebook settings).
 
 **On your own computer:**
 

@@ -36,12 +36,14 @@ QUICK = os.environ.get("USSWATER_QUICK") == "1"  # tiny settings, used only for 
 RUNS = Path(os.environ.get("USSWATER_RUNS", "runs"))
 
 # The repository holds both the code and the dataset. Use it if this notebook runs inside a copy,
-# otherwise download it (about 1 GB, a few minutes).
-REPO = next((p for p in [Path.cwd(), *Path.cwd().parents, Path("uss-water").resolve()]
-             if (p / "src" / "usswater").is_dir()), None)
+# otherwise download it (about 1 GB, a few minutes). On Kaggle it goes to /kaggle/temp, because everything
+# in /kaggle/working is saved with the notebook.
+CLONE = Path("/kaggle/temp/uss-water") if Path("/kaggle").is_dir() else Path("uss-water").resolve()
+REPO = next((p for p in [Path.cwd(), *Path.cwd().parents, CLONE] if (p / "src" / "usswater").is_dir()), None)
 if REPO is None:
-    subprocess.run(["git", "clone", "--depth", "1", REPO_URL, "uss-water"], check=True)
-    REPO = Path("uss-water").resolve()
+    CLONE.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "clone", "--depth", "1", REPO_URL, str(CLONE)], check=True)
+    REPO = CLONE
 try:
     import usswater
 except ImportError:  # install the package and the libraries it needs
@@ -232,7 +234,8 @@ NB00 = header(
     | 7 | use the model on your own image |
 
     **Open it in:** [Google Colab](https://colab.research.google.com/github/NischalRam/USS--Water-Remote-Sensing-for-Water-Detection/blob/main/notebooks/00_start_here.ipynb)
-    (Runtime → Run all), Kaggle (File → Import notebook, then turn on Internet), or Jupyter on your own computer.
+    (Runtime → Run all), [Kaggle](https://www.kaggle.com/code/nischalvooda/uss-water-surface-water-detection-step-by-step) (Copy & Edit; the published version shows every result), or Jupyter
+    on your own computer.
     """,
 ) + [
     md("""
@@ -278,6 +281,7 @@ NB00 = header(
 
     `load_metadata()` returns one row per tile (location, state, category, share of water). `read_image` and
     `read_mask` load the files as arrays. The mask is 1 where a person marked water.
+    (Images: Google Earth imagery, © Google and its imagery providers.)
     """),
     code("""
     import matplotlib.pyplot as plt
@@ -326,7 +330,8 @@ NB00 = header(
     size, predicts the probability of water for every pixel, and resizes it back; `to_mask` keeps pixels above 0.5.
 
     Colours in the last panel: **blue** = water found correctly, **orange** = water the model missed,
-    **red** = the model said water but there is none.
+    **red** = the model said water but there is none. (Images: Google Earth imagery, © Google and its imagery
+    providers.)
     """),
     code("""
     from usswater.metrics import MetricAccumulator
@@ -956,6 +961,8 @@ def main() -> None:
     for name, cells in books.items():
         nb = nbf.v4.new_notebook()
         nb.cells = cells
+        for i, cell in enumerate(cells):
+            cell.id = f"c{i:02d}"  # stable ids, so rebuilding changes only the cells that changed
         nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
         nb.metadata["language_info"] = {"name": "python"}
         nbf.write(nb, OUT / name)
